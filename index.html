@@ -1,1 +1,18 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Locked</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#12303f;color:#fff;font:18px sans-serif"><p>Almost ready.</p></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Locked</title>
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:light-dark(#fff,#111);color:light-dark(#222,#eee);font:18px/1.5 system-ui,sans-serif}main{width:min(100%,360px)}label{display:block;font-weight:700;margin-bottom:8px}input,button{font:inherit;width:100%;min-height:52px;border-radius:10px;padding:10px 14px}input{border:2px solid light-dark(#999,#777);background:transparent;color:inherit;text-transform:uppercase;letter-spacing:.06em}button{border:0;background:light-dark(#222,#eee);color:light-dark(#fff,#111);font-weight:700;margin-top:12px;cursor:pointer}:focus-visible{outline:3px solid #2a7de1;outline-offset:3px}p{min-height:1.5em}</style></head>
+<body><main><form id="f" hidden><label for="c">Authorization code</label><input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="b">Unlock</button></form><p id="m" role="status"></p></main>
+<script>
+{const L={"s":"1RaxyPOvNV5xAqQv5tiRRQ==","i":"g/bEmzYJzJVN1ILq","n":300000,"v":"2b0d830387db"},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const get=k=>{try{return JSON.parse(localStorage.getItem("tg."+k))}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem("tg."+k,JSON.stringify(v))}catch(e){}};
+let bin=null;const file=async()=>{if(!bin){const r=await fetch("garage.bin?v="+L.v);if(!r.ok)throw{net:1};bin=await r.arrayBuffer()}return bin};
+const open_=async code=>{let b;try{b=await file()}catch(e){throw{net:1}}
+ const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]),k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:un(L.s),iterations:L.n,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+ const z=await crypto.subtle.decrypt({name:"AES-GCM",iv:un(L.i)},k,b);return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text()};
+const run=h=>{document.open();document.write(h);document.close()};
+const fail=e=>{$("m").textContent=e&&e.net?"Can't reach the internet. Check the connection and try again.":"That code doesn't match."};
+const ask=()=>{$("f").hidden=false;$("c").focus()};
+const go=async(code,saved)=>{$("m").textContent="Opening...";try{const h=await open_(code);set("code",code);set("who","kid");run(h)}catch(e){fail(e);if(saved&&!(e&&e.net))try{localStorage.removeItem("tg.code")}catch(x){}ask()}};
+$("f").onsubmit=async e=>{e.preventDefault();const s=get("code"),c=$("c").value.toUpperCase().replace(/[^A-Z0-9]/g,"")||s;if(!c)return;const B=$("b");B.disabled=true;await go(c);B.disabled=false};
+const s=get("code");if(s)go(s,1);else ask()}
+</script></body></html>
