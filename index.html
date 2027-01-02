@@ -3,7 +3,7 @@
 <style>:root{color-scheme:light dark}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:light-dark(#fff,#111);color:light-dark(#222,#eee);font:18px/1.5 system-ui,sans-serif}main{width:min(100%,360px)}label{display:block;font-weight:700;margin-bottom:8px}input,button{font:inherit;width:100%;min-height:52px;border-radius:10px;padding:10px 14px}input{border:2px solid light-dark(#999,#777);background:transparent;color:inherit;text-transform:uppercase;letter-spacing:.06em}button{border:0;background:light-dark(#222,#eee);color:light-dark(#fff,#111);font-weight:700;margin-top:12px;cursor:pointer}:focus-visible{outline:3px solid #2a7de1;outline-offset:3px}p{min-height:1.5em}</style></head>
 <body><main><form id="f" hidden><label for="c">Authorization code</label><input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="b">Unlock</button></form><p id="m" role="status"></p></main>
 <script>
-{const L={"s":"ZTvMLurFc9IBMkXdmp67uQ==","i":"N4aNtOZznKpuYirK","n":300000,"v":"4b324101f362"},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+{const L={"s":"+18jCKwZvPVLeDeye+qp1Q==","i":"GPM/QXbLkzN5sNnF","n":300000,"v":"21de70c90751"},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const get=k=>{try{return JSON.parse(localStorage.getItem("tg."+k))}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem("tg."+k,JSON.stringify(v))}catch(e){}};
 let bin=null;const file=async()=>{if(!bin){const r=await fetch("garage.bin?v="+L.v);if(!r.ok)throw{net:1};bin=await r.arrayBuffer()}return bin};
 const open_=async code=>{let b;try{b=await file()}catch(e){throw{net:1}}
